@@ -34,7 +34,7 @@ export function InfoView() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-emerald-600" /> Portal Escolar Inteligente
+                <GraduationCap className="w-5 h-5 text-emerald-600" /> Escola Viva — Portal Escolar Inteligente
               </CardTitle>
               <CardDescription>
                 Plataforma desenvolvida para gamificar o aprendizado.
@@ -58,7 +58,7 @@ export function InfoView() {
             <CardContent className="space-y-2 text-sm">
               <p><strong className="text-emerald-700">Aluno:</strong> acessa avisos, tarefas, IA, ranking, loja, biblioteca, badges, caça aos bugs e pode se inscrever como colaborador.</p>
               <p><strong className="text-amber-700">Professor:</strong> cria avisos de turma e tarefas, corrige entregas e concede XP.</p>
-              <p><strong className="text-purple-700">Bibliotecário:</strong> valida resumos de livros enviados pelos alunos.</p>
+              <p><strong className="text-teal-700">Bibliotecário:</strong> valida resumos de livros enviados pelos alunos.</p>
               <p><strong className="text-rose-700">Coordenação:</strong> gerencia contas, badges, moedinhas, manutenção e avalia bugs e inscrições.</p>
               <p><strong className="text-slate-700">Admin:</strong> acesso total, equivalente à coordenação.</p>
             </CardContent>

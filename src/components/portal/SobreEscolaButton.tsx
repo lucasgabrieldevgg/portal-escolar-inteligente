@@ -32,7 +32,7 @@ export function SobreEscolaButton() {
           </p>
           <p className="flex items-start gap-2">
             <Award className="w-4 h-4 mt-0.5 text-emerald-600 flex-shrink-0" />
-            <span><strong>Portal Escolar Inteligente:</strong> Plataforma desenvolvida para gamificar o aprendizado e dar aos alunos um canal moderno de comunicação com a escola.</span>
+            <span><strong>Escola Viva (Portal Escolar Inteligente):</strong> Plataforma desenvolvida para gamificar o aprendizado e dar aos alunos um canal moderno de comunicação com a escola.</span>
           </p>
         </div>
       </DialogContent>

@@ -28,7 +28,7 @@ const AREA_INFO: Record<string, { label: string; icon: any; color: string }> = {
   DESIGN: { label: 'Design', icon: Palette, color: 'bg-pink-100 text-pink-800' },
   TESTES: { label: 'Testes', icon: BugIcon, color: 'bg-amber-100 text-amber-800' },
   IDEIAS: { label: 'Ideias', icon: Lightbulb, color: 'bg-sky-100 text-sky-800' },
-  ORGANIZACAO: { label: 'Organização', icon: ClipboardList, color: 'bg-purple-100 text-purple-800' },
+  ORGANIZACAO: { label: 'Organização', icon: ClipboardList, color: 'bg-teal-100 text-teal-800' },
 }
 
 const STATUS_INFO: Record<string, { label: string; icon: any; color: string }> = {

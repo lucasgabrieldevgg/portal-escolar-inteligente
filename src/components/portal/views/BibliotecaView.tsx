@@ -59,7 +59,7 @@ export function BibliotecaView() {
   return (
     <div className="max-w-4xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
-        <Library className="w-5 h-5 text-purple-500" />
+        <Library className="w-5 h-5 text-teal-600" />
         <h2 className="text-xl font-bold">Biblioteca Escolar</h2>
         {user?.role === 'ALUNO' && (
           <Dialog open={open} onOpenChange={setOpen}>
@@ -73,8 +73,8 @@ export function BibliotecaView() {
         )}
       </div>
 
-      <Card className="bg-purple-50/50 border-purple-200 dark:bg-purple-950/20">
-        <CardContent className="p-3 text-xs text-purple-900 dark:text-purple-200">
+      <Card className="bg-teal-50/60 border-teal-200 dark:bg-teal-950/20">
+        <CardContent className="p-3 text-xs text-teal-900 dark:text-teal-200">
           <p className="font-semibold flex items-center gap-1 mb-1">
             <Sparkles className="w-3.5 h-3.5" /> Como funciona
           </p>

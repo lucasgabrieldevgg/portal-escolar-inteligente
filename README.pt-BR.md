@@ -1,4 +1,6 @@
-# Portal Escolar Inteligente
+# Escola Viva — Portal Escolar Inteligente
+
+<img src="public/logo.svg" alt="Logo da Escola Viva" width="72">
 
 > Plataforma escolar com assistente de IA, XP/moedinhas, loja de skins, badges e biblioteca com validação por IA.
 >
@@ -16,7 +18,9 @@ bun install && bunx prisma generate && bun run lint && bun run build
 
 O CI roda o pipeline completo a cada push (lockfile congelado → cliente Prisma → ESLint → build do Next como smoke real + higiene contra segredos). Licença MIT.
 
-## 🎨 Identidade — ESCOLA
+## 🎨 Identidade — Escola Viva
+
+**Escola Viva** é a marca do produto (livro aberto + estrela âmbar sobre esmeralda sólido, `public/logo.svg`); "Portal Escolar Inteligente" fica como subtítulo descritivo. UI em português de propósito — público escolar brasileiro.
 
 **Nunito** (amigável e legível — cara de escola gamificada) no app, **JetBrains Mono** em números/XP/código. Zero fonte-default-de-template (Geist/Inter). Os gradientes ouro/prata/bronze das medalhas ficam — são os *metais*, não decoração.
 

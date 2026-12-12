@@ -11,7 +11,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ThemeToggle } from './ThemeToggle'
 import { SobreEscolaButton } from './SobreEscolaButton'
 import { toast } from 'sonner'
-import { GraduationCap, Search, Users, BookOpen, Trophy, Bot, ChevronRight } from 'lucide-react'
+import { Search, Users, BookOpen, Trophy, Bot, ChevronRight } from 'lucide-react'
+import { Logo } from './Logo'
 
 interface DemoUser {
   id: string; email: string; name: string; role: string
@@ -21,7 +22,7 @@ interface DemoUser {
 const ROLE_LABEL: Record<string, { label: string; color: string }> = {
   ALUNO: { label: 'Aluno', color: 'bg-emerald-100 text-emerald-800' },
   PROFESSOR: { label: 'Professor', color: 'bg-amber-100 text-amber-800' },
-  BIBLIOTECARIO: { label: 'Bibliotecário', color: 'bg-purple-100 text-purple-800' },
+  BIBLIOTECARIO: { label: 'Bibliotecário', color: 'bg-teal-100 text-teal-800' },
   COORDENACAO: { label: 'Coordenação', color: 'bg-rose-100 text-rose-800' },
   ADMIN: { label: 'Admin', color: 'bg-slate-200 text-slate-800' },
 }
@@ -62,15 +63,13 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-emerald-50 via-background to-amber-50 dark:from-emerald-950/30 dark:via-background dark:to-amber-950/30">
-      <header className="border-b bg-card/80 backdrop-blur-sm">
+    <div className="min-h-screen flex flex-col bg-background">
+      <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-md">
-              <GraduationCap className="w-6 h-6 text-white" />
-            </div>
+            <Logo className="w-11 h-11" />
             <div>
-              <h1 className="text-lg font-bold leading-tight">Portal Escolar Inteligente</h1>
+              <h1 className="text-lg font-extrabold tracking-tight leading-tight">Escola Viva</h1>
               <p className="text-xs text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
             </div>
           </div>
@@ -84,18 +83,18 @@ export function LoginScreen() {
       <main className="container mx-auto px-4 py-8 flex-1">
         <div className="max-w-4xl mx-auto">
           {/* Hero */}
-          <div className="text-center mb-8">
+          <div className="text-left mb-8 animate-rise">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
               Uma plataforma escolar que{' '}
-              <span className="bg-gradient-to-r from-emerald-600 to-amber-600 bg-clip-text text-transparent">
+              <span className="text-emerald-700 dark:text-emerald-400 underline decoration-amber-400 decoration-4 underline-offset-4">
                 gamifica o aprendizado
               </span>
             </h2>
-            <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm text-muted-foreground max-w-2xl">
               Avisos, assistente de IA, XP com rankings semanais, badges, loja de avatares,
               biblioteca com resumos e caça aos bugs.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <div className="flex flex-wrap items-center gap-2 mt-4">
               <span className="inline-flex items-center gap-1.5 text-xs bg-card border rounded-full px-3 py-1.5">
                 <Users className="w-3.5 h-3.5" /> Alunos e equipe
               </span>
@@ -112,7 +111,7 @@ export function LoginScreen() {
           </div>
 
           {/* Seleção de perfil */}
-          <Card>
+          <Card className="animate-rise" style={{ animationDelay: '120ms' }}>
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Escolha um perfil para entrar</CardTitle>
               <CardDescription>
@@ -143,9 +142,9 @@ export function LoginScreen() {
                           key={u.id}
                           onClick={() => entrar(u)}
                           disabled={!!entrando}
-                          className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors text-left disabled:opacity-50 group"
+                          className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 hover:translate-x-0.5 transition text-left disabled:opacity-50 group"
                         >
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-amber-400 flex items-center justify-center font-semibold text-sm flex-shrink-0">
+                          <div className="w-10 h-10 rounded-full bg-emerald-700 text-amber-50 flex items-center justify-center font-semibold text-sm flex-shrink-0">
                             {u.name.charAt(0)}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -175,7 +174,7 @@ export function LoginScreen() {
 
       <footer className="border-t bg-card py-4 mt-auto">
         <div className="container mx-auto px-4 text-center text-xs text-muted-foreground">
-          Demonstração do Portal Escolar Inteligente · MVP
+          Escola Viva · Portal Escolar Inteligente · Demonstração (MVP)
         </div>
       </footer>
     </div>

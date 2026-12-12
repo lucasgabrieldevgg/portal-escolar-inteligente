@@ -64,7 +64,7 @@ export function CoordUsuarios() {
         <Card><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-emerald-600">{stats.alunos}</p><p className="text-[10px] text-muted-foreground">Alunos</p></CardContent></Card>
         <Card><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-amber-600">{stats.professores}</p><p className="text-[10px] text-muted-foreground">Professores</p></CardContent></Card>
         <Card><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-sky-600">{stats.manha}</p><p className="text-[10px] text-muted-foreground">Turno manhã</p></CardContent></Card>
-        <Card><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-purple-600">{stats.tarde}</p><p className="text-[10px] text-muted-foreground">Turno tarde</p></CardContent></Card>
+        <Card><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-teal-700">{stats.tarde}</p><p className="text-[10px] text-muted-foreground">Turno tarde</p></CardContent></Card>
       </div>
 
       <Card>

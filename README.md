@@ -1,4 +1,6 @@
-# Portal Escolar Inteligente (Smart School Portal)
+# Escola Viva — Portal Escolar Inteligente (Smart School Portal)
+
+<img src="public/logo.svg" alt="Escola Viva logo" width="72">
 
 > School platform with an AI assistant, XP/coins system, skin shop, badges, AI-validated library, weekly ranking and a bug-hunting program.
 
@@ -16,9 +18,9 @@ bun install && bunx prisma generate && bun run lint && bun run build
 
 CI runs the full pipeline on every push (frozen lockfile → Prisma client → ESLint → Next build as a real smoke test + secret-scan hygiene). MIT licensed.
 
-## 🎨 Identity — ESCOLA
+## 🎨 Identity — Escola Viva
 
-**Nunito** (friendly, readable — the school gamified look) for the app, **JetBrains Mono** for numbers/XP/code. No template default fonts (Geist/Inter). The gold/silver/bronze medal gradients stay — they are the *metals*, not decoration.
+**Escola Viva** is the product brand (open book + amber star on solid emerald, `public/logo.svg`); "Portal Escolar Inteligente" stays as the descriptive subtitle. UI in Portuguese on purpose — Brazilian school audience. **Nunito** (friendly, readable — the school gamified look) for the app, **JetBrains Mono** for numbers/XP/code. No template default fonts (Geist/Inter). The gold/silver/bronze medal gradients stay — they are the *metals*, not decoration.
 
 ## Online demo
 

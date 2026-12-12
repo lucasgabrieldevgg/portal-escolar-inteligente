@@ -169,3 +169,19 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
 .rank-medal-gold { background: linear-gradient(135deg, #FFD700, #FFA500); }
 .rank-medal-silver { background: linear-gradient(135deg, #E8E8E8, #B0B0B0); }
 .rank-medal-bronze { background: linear-gradient(135deg, #CD7F32, #8B4513); }
+
+/* Identidade Escola Viva: entrada suave das telas (propósito: orientar a troca de view) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.45s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -32,7 +32,7 @@ interface Turma { id: string; nome: string; ano: string; turno: string }
 const ROLE_LABEL: Record<string, { label: string; color: string }> = {
   ALUNO: { label: 'Aluno', color: 'bg-emerald-100 text-emerald-800' },
   PROFESSOR: { label: 'Professor', color: 'bg-amber-100 text-amber-800' },
-  BIBLIOTECARIO: { label: 'Bibliotecário', color: 'bg-purple-100 text-purple-800' },
+  BIBLIOTECARIO: { label: 'Bibliotecário', color: 'bg-teal-100 text-teal-800' },
   COORDENACAO: { label: 'Coordenação', color: 'bg-rose-100 text-rose-800' },
   ADMIN: { label: 'Admin', color: 'bg-slate-200 text-slate-800' },
 }

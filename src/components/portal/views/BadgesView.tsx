@@ -65,7 +65,7 @@ export function BadgesView() {
   return (
     <div className="max-w-5xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
-        <Award className="w-5 h-5 text-purple-500" />
+        <Award className="w-5 h-5 text-teal-600" />
         <h2 className="text-xl font-bold">Galeria de Badges</h2>
         <BadgeUI variant="outline" className="ml-auto">
           {minhas.length} / {badges.length} desbloqueadas

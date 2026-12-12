@@ -8,9 +8,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Avatar } from './Avatar'
 import { ThemeToggle } from './ThemeToggle'
 import { SobreEscolaButton } from './SobreEscolaButton'
+import { Logo } from './Logo'
 import { toast } from 'sonner'
 import {
-  GraduationCap, Home, Bell, BookOpen, Bot, Trophy, User as UserIcon,
+  Home, Bell, BookOpen, Bot, Trophy, User as UserIcon,
   Award, Bug, Rocket, LogOut, Users, ClipboardCheck, Sparkles, Coins,
   Megaphone, ShieldAlert, ClipboardList, Menu, Store, Library, Palette,
   Info, Settings, Cog, BadgeCheck, Wand2,
@@ -164,12 +165,10 @@ export function Dashboard() {
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center">
-            <GraduationCap className="w-5 h-5 text-white" />
-          </div>
+          <Logo className="w-10 h-10" />
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-sm leading-tight">Portal Escolar</p>
-            <p className="text-[10px] text-sidebar-foreground/60">Inteligente</p>
+            <p className="font-extrabold tracking-tight text-sm leading-tight">Escola Viva</p>
+            <p className="text-[10px] text-sidebar-foreground/60">Portal Escolar Inteligente</p>
           </div>
         </div>
       </div>
@@ -272,12 +271,12 @@ export function Dashboard() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
-          {renderView()}
+          <div key={view} className="animate-rise">{renderView()}</div>
         </main>
 
         <footer className="border-t bg-card py-3 mt-auto">
           <div className="container mx-auto px-4 text-center text-[11px] text-muted-foreground">
-            Portal Escolar Inteligente · Demonstração pública · dados fictícios
+            Escola Viva · Portal Escolar Inteligente · Demonstração pública · dados fictícios
           </div>
         </footer>
       </div>

@@ -5,7 +5,8 @@ import { useApp, api } from '@/lib/store'
 import { LoginScreen } from '@/components/portal/LoginScreen'
 import { Dashboard } from '@/components/portal/Dashboard'
 import { Skeleton } from '@/components/ui/skeleton'
-import { GraduationCap, Wrench } from 'lucide-react'
+import { Wrench } from 'lucide-react'
+import { Logo } from '@/components/portal/Logo'
 
 export default function Home() {
   const { user, loadingUser, setUser, setLoadingUser } = useApp()
@@ -34,9 +35,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-3xl">🎓</span>
-          </div>
+          <Logo className="w-16 h-16 animate-pulse" />
           <Skeleton className="h-4 w-48" />
           <Skeleton className="h-3 w-32" />
         </div>
@@ -54,7 +53,7 @@ export default function Home() {
           </div>
           <h1 className="text-2xl font-bold">Portal em manutenção</h1>
           <p className="text-sm text-muted-foreground">
-            {msgManut || 'O Portal Escolar Inteligente está passando por uma manutenção. Volte em breve!'}
+            {msgManut || 'A Escola Viva está passando por uma manutenção. Volte em breve!'}
           </p>
           <button
             onClick={async () => {

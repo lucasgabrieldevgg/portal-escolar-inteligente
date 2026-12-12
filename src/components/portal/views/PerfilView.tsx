@@ -132,7 +132,7 @@ export function PerfilView({ userId, editAvatar }: { userId: string; editAvatar?
         </Card>
         <Card>
           <CardContent className="p-3 text-center">
-            <Award className="w-5 h-5 text-purple-500 mx-auto mb-1" />
+            <Award className="w-5 h-5 text-teal-600 mx-auto mb-1" />
             <p className="text-xl font-bold">{perfil.userBadges.length}</p>
             <p className="text-[10px] text-muted-foreground">Badges</p>
           </CardContent>
@@ -163,7 +163,7 @@ export function PerfilView({ userId, editAvatar }: { userId: string; editAvatar?
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Award className="w-4 h-4 text-purple-500" /> Conquistas
+            <Award className="w-4 h-4 text-teal-600" /> Conquistas
           </CardTitle>
           <CardDescription>Badges que este aluno já desbloqueou</CardDescription>
         </CardHeader>

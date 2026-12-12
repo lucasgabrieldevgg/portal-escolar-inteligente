@@ -21,7 +21,8 @@ const jbm = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portal Escolar Inteligente",
+  title: "Escola Viva — Portal Escolar Inteligente",
+  icons: { icon: "/logo.svg" },
   description:
     "Plataforma escolar com assistente de IA, sistema de XP, rankings, badges e programa de leitura. Demonstração pública com dados fictícios.",
   keywords: [
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     "ranking",
     "badges",
   ],
-  authors: [{ name: "Projeto Portal Escolar Inteligente" }],
+  authors: [{ name: "Projeto Escola Viva" }],
 };
 
 export default function RootLayout({
