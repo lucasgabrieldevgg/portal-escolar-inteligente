@@ -52,7 +52,7 @@
   --card-foreground: oklch(0.18 0.03 160);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.03 160);
-  --primary: oklch(0.55 0.13 160);
+  --primary: oklch(0.48 0.12 160);
   --primary-foreground: oklch(0.99 0.01 145);
   --secondary: oklch(0.96 0.02 145);
   --secondary-foreground: oklch(0.25 0.05 160);
@@ -63,7 +63,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.9 0.02 145);
   --input: oklch(0.92 0.01 145);
-  --ring: oklch(0.55 0.13 160);
+  --ring: oklch(0.48 0.12 160);
   --chart-1: oklch(0.55 0.13 160);
   --chart-2: oklch(0.7 0.15 75);
   --chart-3: oklch(0.6 0.13 220);
@@ -116,6 +116,15 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   body {
     @apply bg-background text-foreground;
@@ -175,7 +184,8 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.animate-rise { animation: rise 0.45s ease-out both; }
+.animate-rise { animation: rise 0.45s cubic-bezier(.22,1,.36,1) both; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

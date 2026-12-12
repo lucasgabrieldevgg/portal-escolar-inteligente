@@ -70,7 +70,7 @@ export function LoginScreen() {
             <Logo className="w-11 h-11" />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight leading-tight">Escola Viva</h1>
-              <p className="text-xs text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
+              <p className="text-[13px] text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -90,21 +90,21 @@ export function LoginScreen() {
                 gamifica o aprendizado
               </span>
             </h2>
-            <p className="text-sm text-muted-foreground max-w-2xl">
+            <p className="text-base leading-relaxed text-muted-foreground max-w-[62ch]">
               Avisos, assistente de IA, XP com rankings semanais, badges, loja de avatares,
               biblioteca com resumos e caça aos bugs.
             </p>
             <div className="flex flex-wrap items-center gap-2 mt-4">
-              <span className="inline-flex items-center gap-1.5 text-xs bg-card border rounded-full px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
                 <Users className="w-3.5 h-3.5" /> Alunos e equipe
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs bg-card border rounded-full px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
                 <Trophy className="w-3.5 h-3.5" /> Rankings por turno e turma
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs bg-card border rounded-full px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
                 <Bot className="w-3.5 h-3.5" /> IA com limite diário
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs bg-card border rounded-full px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
                 <BookOpen className="w-3.5 h-3.5" /> Badges e contribuições
               </span>
             </div>
@@ -119,7 +119,10 @@ export function LoginScreen() {
               </CardDescription>
               <div className="relative mt-2">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <label htmlFor="busca-perfil" className="sr-only">Buscar perfil por nome</label>
                 <Input
+                  id="busca-perfil"
+                  type="search"
                   placeholder="Buscar por nome..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
@@ -129,7 +132,7 @@ export function LoginScreen() {
             </CardHeader>
             <CardContent>
               {loading ? (
-                <div className="space-y-2">
+                <div className="space-y-2" role="status" aria-label="Carregando perfis">
                   {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-14 w-full" />)}
                 </div>
               ) : (
@@ -142,7 +145,7 @@ export function LoginScreen() {
                           key={u.id}
                           onClick={() => entrar(u)}
                           disabled={!!entrando}
-                          className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 hover:translate-x-0.5 transition text-left disabled:opacity-50 group"
+                          className="w-full min-h-11 flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-accent/40 hover:border-border active:scale-[0.99] transition-[background-color,border-color,transform] duration-150 text-left disabled:opacity-55 disabled:cursor-not-allowed group"
                         >
                           <div className="w-10 h-10 rounded-full bg-emerald-700 text-amber-50 flex items-center justify-center font-semibold text-sm flex-shrink-0">
                             {u.name.charAt(0)}
@@ -150,19 +153,22 @@ export function LoginScreen() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-medium text-sm truncate">{u.name}</span>
-                              <BadgeUI variant="outline" className={`text-[10px] py-0 px-1.5 ${r.color}`}>{r.label}</BadgeUI>
-                              {u.turno && <span className="text-[10px] text-muted-foreground">{u.turno === 'MANHA' ? 'Manhã' : 'Tarde'}</span>}
+                              <BadgeUI variant="outline" className={`text-[11px] py-0.5 px-1.5 ${r.color}`}>{r.label}</BadgeUI>
+                              {u.turno && <span className="text-[11px] text-muted-foreground">{u.turno === 'MANHA' ? 'Manhã' : 'Tarde'}</span>}
                             </div>
                             <span className="text-xs text-muted-foreground truncate block">
                               {u.turma ? `${u.turma.ano} · ${u.turma.nome}` : 'Equipe escolar'}
                             </span>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+                          <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex-shrink-0" />
                         </button>
                       )
                     })}
                     {filtrados.length === 0 && (
-                      <div className="text-center py-12 text-sm text-muted-foreground">Nenhum perfil encontrado.</div>
+                      <div className="text-center py-12">
+                        <p className="text-sm text-muted-foreground">Nenhum perfil encontrado para “{busca}”.</p>
+                        <Button variant="outline" className="mt-4" onClick={() => setBusca('')}>Limpar busca</Button>
+                      </div>
                     )}
                   </div>
                 </ScrollArea>
@@ -173,7 +179,7 @@ export function LoginScreen() {
       </main>
 
       <footer className="border-t bg-card py-4 mt-auto">
-        <div className="container mx-auto px-4 text-center text-xs text-muted-foreground">
+        <div className="container mx-auto px-4 text-center text-[13px] text-muted-foreground">
           Escola Viva · Portal Escolar Inteligente · Demonstração (MVP)
         </div>
       </footer>

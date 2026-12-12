@@ -168,13 +168,13 @@ export function Dashboard() {
           <Logo className="w-10 h-10" />
           <div className="flex-1 min-w-0">
             <p className="font-extrabold tracking-tight text-sm leading-tight">Escola Viva</p>
-            <p className="text-[10px] text-sidebar-foreground/60">Portal Escolar Inteligente</p>
+            <p className="text-[11px] text-sidebar-foreground/75">Portal Escolar Inteligente</p>
           </div>
         </div>
       </div>
 
       <ScrollArea className="flex-1 px-2">
-        <nav className="space-y-0.5 py-3">
+        <nav className="space-y-0.5 py-3" aria-label="Navegação do portal">
           {navItems.map((item) => {
             const Icon = item.icon
             const active = view === item.id
@@ -185,7 +185,8 @@ export function Dashboard() {
                   setView(item.id)
                   setMobileOpen(false)
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`w-full min-h-11 flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.99] ${
                   active
                     ? 'bg-sidebar-primary text-sidebar-primary-foreground'
                     : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
@@ -204,7 +205,7 @@ export function Dashboard() {
           <Avatar config={user?.avatarConfig} name={user?.name} size="sm" />
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold truncate text-sidebar-foreground">{user?.name}</p>
-            <p className="text-[10px] text-sidebar-foreground/60 truncate">
+            <p className="text-[11px] text-sidebar-foreground/75 truncate">
               {user?.role === 'ALUNO'
                 ? `${user?.turma?.nome || ''} · ${user?.turno === 'MANHA' ? 'Manhã' : 'Tarde'}`
                 : user?.role === 'PROFESSOR'
@@ -217,7 +218,7 @@ export function Dashboard() {
             </p>
           </div>
         </div>
-        <Button variant="ghost" size="sm" onClick={handleLogout} className="w-full justify-start text-sidebar-foreground/70 hover:text-sidebar-foreground">
+        <Button variant="ghost" size="sm" onClick={handleLogout} className="w-full justify-start text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground">
           <LogOut className="w-4 h-4 mr-2" /> Sair
         </Button>
       </div>
@@ -241,7 +242,7 @@ export function Dashboard() {
           <div className="flex items-center gap-2">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden">
+                <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu de navegação">
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
@@ -275,7 +276,7 @@ export function Dashboard() {
         </main>
 
         <footer className="border-t bg-card py-3 mt-auto">
-          <div className="container mx-auto px-4 text-center text-[11px] text-muted-foreground">
+          <div className="container mx-auto px-4 text-center text-[13px] text-muted-foreground">
             Escola Viva · Portal Escolar Inteligente · Demonstração pública · dados fictícios
           </div>
         </footer>
