@@ -1,4 +1,4 @@
-# Escola Viva — Portal Escolar Inteligente (Smart School Portal)
+# Living School — Smart School Portal (Escola Viva)
 
 <img src="public/logo.svg" alt="Escola Viva logo" width="72">
 
@@ -6,7 +6,7 @@
 
 > **Status:** demonstration MVP · public demo with fictional data
 
-[Leia em Português](README.pt-BR.md)
+[Leia em português (BR)](README.pt-BR.md)
 
 [![ci](https://github.com/lucasgabrieldevgg/portal-escolar-inteligente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/portal-escolar-inteligente/actions/workflows/ci.yml)
 
