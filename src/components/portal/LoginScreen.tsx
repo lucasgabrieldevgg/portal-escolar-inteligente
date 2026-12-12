@@ -35,6 +35,14 @@ export function LoginScreen() {
   const [entrando, setEntrando] = useState<string | null>(null)
 
   useEffect(() => {
+    const els = document.querySelectorAll('.ev-reveal')
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return }
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.18 })
+    els.forEach(e => io.observe(e))
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
     api<{ users: DemoUser[] }>('/api/auth/login')
       .then((d) => { setUsers(d.users); setLoading(false) })
       .catch(() => setLoading(false))
@@ -82,31 +90,45 @@ export function LoginScreen() {
 
       <main className="container mx-auto px-4 py-8 flex-1">
         <div className="max-w-4xl mx-auto">
-          {/* Hero */}
-          <div className="text-left mb-8 animate-rise">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
-              Uma plataforma escolar que{' '}
-              <span className="text-emerald-700 dark:text-emerald-400 underline decoration-amber-400 decoration-4 underline-offset-4">
-                gamifica o aprendizado
+          {/* Hero coreografado: palavra a palavra, depois subtítulo, chips e marquee */}
+          <div className="relative text-left mb-10 pt-4 sm:pt-8">
+            <div aria-hidden="true" className="ev-blob w-56 h-56 -top-10 -right-8 bg-emerald-300/30 dark:bg-emerald-500/15" />
+            <div aria-hidden="true" className="ev-blob w-32 h-32 top-32 -left-12 bg-amber-300/40 dark:bg-amber-500/15" style={{ animationDelay: '-6s' }} />
+            <p className="ev-seq relative text-[13px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-4" style={{ ['--i' as any]: 0 }}>
+              Escola Viva · Portal Escolar Inteligente
+            </p>
+            <h2 className="relative font-extrabold tracking-tight leading-[1.04] text-[clamp(2.4rem,6.5vw,4.3rem)] mb-5 max-w-[16ch]">
+              {['Uma', 'plataforma', 'escolar', 'que'].map((w, i) => (
+                <span key={w} className="ev-word" style={{ ['--i' as any]: i }}><span>{w}&nbsp;</span></span>
+              ))}
+              <span className="ev-word text-emerald-700 dark:text-emerald-400" style={{ ['--i' as any]: 4 }}>
+                <span className="ev-underline">gamifica&nbsp;o&nbsp;aprendizado</span>
               </span>
             </h2>
-            <p className="text-base leading-relaxed text-muted-foreground max-w-[62ch]">
+            <p className="ev-seq relative text-lg leading-relaxed text-muted-foreground max-w-[56ch]" style={{ ['--i' as any]: 1 }}>
               Avisos, assistente de IA, XP com rankings semanais, badges, loja de avatares,
-              biblioteca com resumos e caça aos bugs.
+              biblioteca com resumos e caça aos bugs — a escola inteira em um só lugar.
             </p>
-            <div className="flex flex-wrap items-center gap-2 mt-4">
-              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
-                <Users className="w-3.5 h-3.5" /> Alunos e equipe
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
-                <Trophy className="w-3.5 h-3.5" /> Rankings por turno e turma
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
-                <Bot className="w-3.5 h-3.5" /> IA com limite diário
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[13px] bg-card border rounded-full px-3 py-2">
-                <BookOpen className="w-3.5 h-3.5" /> Badges e contribuições
-              </span>
+            <div className="relative flex flex-wrap items-center gap-2 mt-6">
+              {[
+                { icon: Users, label: 'Alunos e equipe' },
+                { icon: Trophy, label: 'Rankings por turno e turma' },
+                { icon: Bot, label: 'IA com limite diário' },
+                { icon: BookOpen, label: 'Badges e contribuições' },
+              ].map(({ icon: Icon, label }, i) => (
+                <span key={label} className="ev-seq ev-chip inline-flex items-center gap-1.5 text-[13px] font-medium bg-card border rounded-full px-3.5 py-2" style={{ ['--i' as any]: 2 + i }}>
+                  <Icon className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> {label}
+                </span>
+              ))}
+            </div>
+            <div className="ev-seq ev-marquee relative mt-8 border-y py-3" style={{ ['--i' as any]: 6 }} aria-hidden="true">
+              <div className="ev-marquee-track text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                {[...Array(2)].map((_, k) => (
+                  <span key={k} className="flex gap-10 pr-10">
+                    {['XP toda semana', 'Badges colecionáveis', 'Biblioteca viva', 'Caça aos bugs', 'Loja de avatares', 'Ranking da turma'].map(x => <span key={x}>{x} ✦</span>)}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -138,14 +160,15 @@ export function LoginScreen() {
               ) : (
                 <ScrollArea className="h-[50vh] pr-4">
                   <div className="space-y-1">
-                    {filtrados.map((u) => {
+                    {filtrados.map((u, idx) => {
                       const r = ROLE_LABEL[u.role] || ROLE_LABEL.ALUNO
                       return (
                         <button
                           key={u.id}
                           onClick={() => entrar(u)}
                           disabled={!!entrando}
-                          className="w-full min-h-11 flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-accent/40 hover:border-border active:scale-[0.99] transition-[background-color,border-color,transform] duration-150 text-left disabled:opacity-55 disabled:cursor-not-allowed group"
+                          className="ev-profile w-full min-h-11 flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-accent/40 hover:border-border active:scale-[0.99] text-left disabled:opacity-55 disabled:cursor-not-allowed group"
+                          style={{ ['--i' as any]: Math.min(idx, 12) }}
                         >
                           <div className="w-10 h-10 rounded-full bg-emerald-700 text-amber-50 flex items-center justify-center font-semibold text-sm flex-shrink-0">
                             {u.name.charAt(0)}
@@ -175,6 +198,27 @@ export function LoginScreen() {
               )}
             </CardContent>
           </Card>
+
+          {/* Scroll narrativo: o que acontece depois de entrar */}
+          <section aria-label="Como funciona" className="mt-14">
+            <h3 className="ev-reveal text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Depois de entrar, a escola ganha vida</h3>
+            <p className="ev-reveal text-muted-foreground max-w-[58ch] mb-6" style={{ ['--i' as any]: 1 }}>
+              Cada tarefa entregue, resumo aprovado e bug encontrado vira progresso visível para o aluno — e para a turma inteira.
+            </p>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {[
+                { icon: Trophy, title: 'XP e ranking', text: 'Pontos por conquistas reais, com ranking semanal por turno e por turma.' },
+                { icon: Bot, title: 'IA que ajuda a estudar', text: 'Assistente com limite diário para tirar dúvidas sem fazer a lição pelo aluno.' },
+                { icon: BookOpen, title: 'Biblioteca viva', text: 'Resumos escritos pelos alunos, validados e compartilhados com a escola.' },
+              ].map(({ icon: Icon, title, text }, i) => (
+                <article key={title} className="ev-reveal ev-card bg-card border rounded-2xl p-5" style={{ ['--i' as any]: i }}>
+                  <Icon className="w-7 h-7 text-emerald-700 dark:text-emerald-400 mb-3" />
+                  <h4 className="font-bold text-lg mb-1.5">{title}</h4>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
 

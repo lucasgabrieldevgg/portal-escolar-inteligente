@@ -187,6 +187,45 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
 .animate-rise { animation: rise 0.45s cubic-bezier(.22,1,.36,1) both; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
+
+/* ===== Assinatura de movimento Escola Viva: "caderno vivo" =====
+   Hero coreografado (palavra a palavra), sublinhado que se desenha,
+   marquee de conquistas, reveals de scroll em cascata e parallax
+   decorativo contido. Só transform/opacity; reduced-motion desliga. */
+@keyframes ev-word { from { opacity:0; transform:translateY(110%) rotate(2deg); } to { opacity:1; transform:none; } }
+.ev-word { display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.08em; margin-bottom:-.08em; }
+.ev-word > span { display:inline-block; animation:ev-word .8s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i,0)*90ms); }
+@keyframes ev-underline { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.ev-underline { position:relative; white-space:nowrap; }
+.ev-underline::after { content:""; position:absolute; left:0; right:0; bottom:.02em; height:.14em; border-radius:99px;
+  background:#f59e0b; transform-origin:left; animation:ev-underline .9s cubic-bezier(.16,1,.3,1) .75s both; }
+@keyframes ev-fade-up { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+.ev-seq { animation:ev-fade-up .7s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(450ms + var(--i,0)*110ms); }
+@keyframes ev-drift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(24px,-18px,0) scale(1.06); } }
+.ev-blob { position:absolute; border-radius:9999px; pointer-events:none; filter:blur(2px); animation:ev-drift 14s ease-in-out infinite; will-change:transform; }
+@keyframes ev-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.ev-marquee { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.ev-marquee-track { display:flex; gap:2.5rem; width:max-content; animation:ev-marquee 26s linear infinite; }
+.ev-marquee:hover .ev-marquee-track { animation-play-state:paused; }
+.ev-reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--i,0)*100ms); }
+.ev-reveal.in { opacity:1; transform:none; }
+.ev-card { transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s cubic-bezier(.16,1,.3,1), border-color .2s; }
+@media (hover:hover) and (pointer:fine) {
+  .ev-card:hover { transform:translateY(-6px) rotate(-.4deg); box-shadow:0 18px 36px -18px color-mix(in srgb, var(--primary) 45%, transparent); }
+  .ev-chip { transition:transform .25s cubic-bezier(.16,1,.3,1), border-color .2s; }
+  .ev-chip:hover { transform:translateY(-3px) rotate(-1deg); border-color:var(--primary); }
+  .ev-profile { transition:transform .25s cubic-bezier(.16,1,.3,1), background-color .15s, border-color .15s; }
+  .ev-profile:hover { transform:translateX(6px); }
+}
+.ev-profile { animation:ev-fade-up .5s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i,0)*45ms); }
+.ev-link { background:linear-gradient(currentColor,currentColor) left bottom / 0% 2px no-repeat; transition:background-size .35s cubic-bezier(.16,1,.3,1); }
+.ev-link:hover, .ev-link:focus-visible { background-size:100% 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ev-word > span, .ev-seq, .ev-profile, .ev-blob, .ev-marquee-track { animation:none !important; }
+  .ev-reveal { opacity:1; transform:none; transition:none; }
+  .ev-underline::after { animation:none; transform:scaleX(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
