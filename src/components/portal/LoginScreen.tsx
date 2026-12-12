@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ThemeToggle } from './ThemeToggle'
 import { SobreEscolaButton } from './SobreEscolaButton'
 import { toast } from 'sonner'
-import { Search, Users, BookOpen, Trophy, Bot, ChevronRight } from 'lucide-react'
+import { Search, Users, BookOpen, Trophy, Bot, ChevronRight, Volume2 } from 'lucide-react'
 import { Logo } from './Logo'
 
 interface DemoUser {
@@ -74,7 +74,7 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div data-escola-landing="true" className="min-h-screen flex flex-col bg-background">
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -85,6 +85,17 @@ export function LoginScreen() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {/* Sons só na landing: a camada (landing-sounds.ts) liga neste
+                botão do header; dentro do app não há som nem botão. */}
+            <button
+              id="luke-sound-toggle"
+              type="button"
+              aria-label="Desativar sons da interface"
+              title="Sons da interface"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground transition-colors aria-[pressed=false]:opacity-50"
+            >
+              <Volume2 className="w-5 h-5" aria-hidden="true" />
+            </button>
             <SobreEscolaButton />
             <ThemeToggle />
           </div>
