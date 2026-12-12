@@ -193,11 +193,11 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
    marquee de conquistas, reveals de scroll em cascata e parallax
    decorativo contido. Só transform/opacity; reduced-motion desliga. */
 @keyframes ev-word { from { opacity:0; transform:translateY(110%) rotate(2deg); } to { opacity:1; transform:none; } }
-.ev-word { display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.08em; margin-bottom:-.08em; }
+.ev-word { display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.2em; margin-bottom:-.2em; }
 .ev-word > span { display:inline-block; animation:ev-word .8s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i,0)*90ms); }
 @keyframes ev-underline { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 .ev-underline { position:relative; white-space:nowrap; }
-.ev-underline::after { content:""; position:absolute; left:0; right:0; bottom:.02em; height:.14em; border-radius:99px;
+.ev-underline::after { content:""; position:absolute; left:0; right:0; bottom:.06em; height:.14em; border-radius:99px;
   background:#f59e0b; transform-origin:left; animation:ev-underline .9s cubic-bezier(.16,1,.3,1) .75s both; }
 @keyframes ev-fade-up { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
 .ev-seq { animation:ev-fade-up .7s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(450ms + var(--i,0)*110ms); }
