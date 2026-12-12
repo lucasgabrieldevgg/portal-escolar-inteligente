@@ -78,7 +78,7 @@ export function LoginScreen() {
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Logo className="w-11 h-11 shrink-0" />
+            <Logo className="ev-logo w-11 h-11 shrink-0" />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight leading-tight">Escola Viva</h1>
               <p className="hidden sm:block text-[13px] text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
