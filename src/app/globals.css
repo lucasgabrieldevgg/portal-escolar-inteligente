@@ -239,9 +239,6 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
 svg.lucide{flex:none}
 html,body{overflow-x:clip}
 button svg,a svg{flex-shrink:0}
-html.anim-pending:not(.anim-ready) .ev-word>span,html.anim-pending:not(.anim-ready) .ev-seq,
-html.anim-pending:not(.anim-ready) .ev-underline::after,html.anim-pending:not(.anim-ready) .ev-profile,
-html.anim-pending:not(.anim-ready) .animate-rise{animation-play-state:paused}
 @keyframes ev-chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (hover:none){
   .ev-chip{animation:ev-fade-up .7s cubic-bezier(.16,1,.3,1) both,ev-chip-float 3.4s ease-in-out 1.6s infinite}
@@ -283,13 +280,21 @@ html.anim-pending:not(.anim-ready) .animate-rise{animation-play-state:paused}
 .ev-blob{animation-duration:6.5s;filter:blur(1px)}
 @keyframes ev-drift{0%,100%{transform:translate3d(-14px,10px,0) scale(1)}50%{transform:translate3d(34px,-26px,0) scale(1.14)}}
 .ev-marquee-track{animation-duration:15s}
-/* reveal: estado escondido só existe com JS (html.anim-pending vem do
-   script do layout); sem JS nada nasce invisível/preso */
+/* reveal: sem gate JS — conteúdo nasce visível (fail-open); a
+   transição de entrada não pode prender nada invisível. */
 .ev-reveal{opacity:1;transform:none}
-html.anim-pending .ev-reveal{opacity:0;transform:translateY(30px)}
-html.anim-pending .ev-reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .ev-logo,.ev-chip{animation:none!important}
   .ev-underline::after{animation:none!important;transform:scaleX(1)}
-  html.anim-pending .ev-reveal{opacity:1;transform:none}
+}
+
+/* ===== causa raiz do congelamento no celular (2026-12-12) =====
+   Nenhum loop depende de classe JS/rAF/timer: o gate de pausa
+   foi removido (se a liberação falhasse no webview, a entrada —
+   e loops que compartilham a classe — pausava p/ sempre).
+   Entradas usam só animation-delay CSS (já existente) e reveal
+   nasce visível. Loops da primeira dobra rodam explicitamente
+   fora de reduced-motion; em reduce as regras acima desligam. */
+@media (prefers-reduced-motion: no-preference){
+  .ev-logo,.ev-chip,.ev-underline::after,.ev-blob,.ev-marquee-track{animation-play-state:running}
 }
