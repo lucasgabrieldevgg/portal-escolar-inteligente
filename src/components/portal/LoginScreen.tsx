@@ -166,7 +166,7 @@ export function LoginScreen() {
                     })}
                     {filtrados.length === 0 && (
                       <div className="text-center py-12">
-                        <p className="text-sm text-muted-foreground">Nenhum perfil encontrado para “{busca}”.</p>
+                        <p className="text-sm text-muted-foreground">{busca ? `Nenhum perfil encontrado para “${busca}”.` : 'Nenhum perfil disponível no momento.'}</p>
                         <Button variant="outline" className="mt-4" onClick={() => setBusca('')}>Limpar busca</Button>
                       </div>
                     )}
