@@ -12,7 +12,7 @@ export function SobreEscolaButton() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm" className="text-[13px]">
-          <School className="w-3.5 h-3.5 mr-1" /> Sobre a escola
+          <School className="w-3.5 h-3.5 shrink-0 sm:mr-1" /><span className="hidden sm:inline">Sobre a escola</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-lg">

@@ -234,3 +234,35 @@ html { scrollbar-color: var(--border) transparent; scrollbar-width: thin; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== mobile motion fix: visible on touch, not only on hover ===== */
+svg.lucide{flex:none}
+html,body{overflow-x:clip}
+button svg,a svg{flex-shrink:0}
+html.anim-pending:not(.anim-ready) .ev-word>span,html.anim-pending:not(.anim-ready) .ev-seq,
+html.anim-pending:not(.anim-ready) .ev-underline::after,html.anim-pending:not(.anim-ready) .ev-profile,
+html.anim-pending:not(.anim-ready) .animate-rise{animation-play-state:paused}
+@keyframes ev-chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (hover:none){
+  .ev-chip{animation:ev-fade-up .7s cubic-bezier(.16,1,.3,1) both,ev-chip-float 3.4s ease-in-out 1.6s infinite}
+  .ev-card:active{transform:scale(.985)}
+  .ev-profile:active{transform:translateX(4px)}
+}
+@media (max-width:640px){
+  .ev-word>span{animation-duration:1.05s;animation-delay:calc(var(--i,0)*130ms)}
+  .ev-seq{animation-duration:.9s;animation-delay:calc(550ms + var(--i,0)*150ms)}
+  .ev-underline::after{animation-delay:1s}
+  @keyframes ev-fade-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .ev-marquee-track{animation-duration:16s}
+  .ev-blob{animation-duration:8s}
+  @keyframes ev-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(36px,-26px,0) scale(1.1)}}
+  .ev-reveal{transform:translateY(36px)}
+  .ev-underline{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  @keyframes ev-rm-fade{from{opacity:0}to{opacity:1}}
+  .ev-word>span,.ev-seq,.ev-profile,.animate-rise{animation:ev-rm-fade .4s ease-out both!important;animation-duration:.4s!important;animation-iteration-count:1!important;animation-delay:0ms!important}
+  .ev-chip{animation:ev-rm-fade .4s ease-out both!important;animation-duration:.4s!important;animation-iteration-count:1!important}
+  .ev-blob,.ev-marquee-track{animation:none!important}
+  .ev-reveal{opacity:1;transform:none;transition:opacity .35s ease-out!important}
+}

@@ -37,9 +37,12 @@ export function LoginScreen() {
   useEffect(() => {
     const els = document.querySelectorAll('.ev-reveal')
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return }
-    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.18 })
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.05, rootMargin: '0px 0px -6% 0px' })
     els.forEach(e => io.observe(e))
-    return () => io.disconnect()
+    const fallback = window.setTimeout(() => {
+      els.forEach(e => { const r = e.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) e.classList.add('in') })
+    }, 1800)
+    return () => { window.clearTimeout(fallback); io.disconnect() }
   }, [])
 
   useEffect(() => {
@@ -75,10 +78,10 @@ export function LoginScreen() {
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Logo className="w-11 h-11" />
+            <Logo className="w-11 h-11 shrink-0" />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight leading-tight">Escola Viva</h1>
-              <p className="text-[13px] text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
+              <p className="hidden sm:block text-[13px] text-muted-foreground">Portal Escolar Inteligente · Demonstração pública</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -97,7 +100,7 @@ export function LoginScreen() {
             <p className="ev-seq relative text-[13px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-4" style={{ ['--i' as any]: 0 }}>
               Escola Viva · Portal Escolar Inteligente
             </p>
-            <h2 className="relative font-extrabold tracking-tight leading-[1.04] text-[clamp(2.4rem,6.5vw,4.3rem)] mb-5 max-w-[16ch]">
+            <h2 className="relative font-extrabold tracking-tight leading-[1.04] text-[clamp(1.95rem,9vw,4.3rem)] mb-5 max-w-[16ch]">
               {['Uma', 'plataforma', 'escolar', 'que'].map((w, i) => (
                 <span key={w} className="ev-word" style={{ ['--i' as any]: i }}><span>{w}&nbsp;</span></span>
               ))}
