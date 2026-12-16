@@ -8,7 +8,7 @@
 
 [Read in English](README.md)
 
-[![ci](https://github.com/lucasgabrieldevgg/portal-escolar-inteligente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/portal-escolar-inteligente/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/portal-escolar-inteligente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/portal-escolar-inteligente/actions/workflows/ci.yml)
 
 ## 🧪 Desenvolvimento
 
