@@ -46,7 +46,8 @@ Use português brasileiro. Seja objetivo e prático. Não faça o trabalho intei
 
   try {
     const resposta = await chat(mensagens, { temperature: 0.5, maxTokens: 1500 })
-    return NextResponse.json({ resposta })
+    // front espera string em `resposta` (ProfIA) — nunca devolver o objeto ChatResult
+    return NextResponse.json({ resposta: resposta.content, modelo: resposta.modelo, provedor: resposta.provedor })
   } catch (err: any) {
     console.error('[ia-professor] erro:', err?.message || err)
     return NextResponse.json({ error: 'Não foi possível falar com a IA agora.' }, { status: 502 })

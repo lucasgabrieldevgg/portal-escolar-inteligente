@@ -23,9 +23,16 @@ export async function POST(req: NextRequest) {
   await garantirBanco()
   const user = await requireRole(['BIBLIOTECARIO', 'COORDENACAO', 'ADMIN'])
   const { imagemBase64, livroTitulo, alunoNome } = await req.json()
-  if (!imagemBase64) {
+  if (!imagemBase64 || typeof imagemBase64 !== 'string') {
     return NextResponse.json({ error: 'Imagem obrigatória' }, { status: 400 })
   }
+  if (imagemBase64.length > 5 * 1024 * 1024) {
+    return NextResponse.json({ error: 'Imagem muito grande (máx. 5MB)' }, { status: 400 })
+  }
+  // aceita data URL pronta ou base64 puro (assume JPEG, formato típico de foto)
+  const imagemUrl = imagemBase64.startsWith('data:image/')
+    ? imagemBase64
+    : `data:image/jpeg;base64,${imagemBase64}`
 
   const prompt = `Você é um assistente da bibliotecária da escola. Analise a foto do resumo do livro "${livroTitulo || 'não identificado'}" enviado pela aluna(o) ${alunoNome || 'não identificado(a)'}.
 
@@ -46,24 +53,33 @@ Critérios:
 Se não conseguir ler a imagem, retorne qualidade BAIXA e recomendaXP 0.`
 
   try {
+    // imagem vai como content multimodal (mesmo formato de /api/ia) —
+    // chat() não tem opção imagemBase64/json; temImagem escolhe o modelo vision
     const resposta = await chat(
       [
         { role: 'system', content: prompt },
-        { role: 'user', content: 'Analise a foto do resumo em anexo.' },
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: 'Analise a foto do resumo em anexo.' },
+            { type: 'image_url', image_url: { url: imagemUrl } },
+          ],
+        },
       ],
-      { temperature: 0.3, maxTokens: 800, imagemBase64, json: true }
+      { temperature: 0.3, maxTokens: 800, temImagem: true }
     )
+    const texto = resposta.content || ''
     // Tenta parsear como JSON
     let parsed: any = null
     try {
-      const match = resposta.match(/\{[\s\S]*\}/)
+      const match = texto.match(/\{[\s\S]*\}/)
       parsed = match ? JSON.parse(match[0]) : null
     } catch {}
     if (!parsed) {
       return NextResponse.json({
         resumoExtraido: '',
         qualidade: 'MEDIA',
-        parecer: resposta.slice(0, 300),
+        parecer: texto.slice(0, 300),
         recomendaXP: 20,
         recomendaMoedinhas: 10,
       })

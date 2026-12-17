@@ -47,7 +47,7 @@ export function StudentAvisos() {
       api<{ avisos: AvisoTurma[] }>('/api/avisos-turma'),
     ]).then(([a, t]) => {
       setAvisos(a.avisos)
-      setAvisos(t.avisos)
+      setAvisosTurma(t.avisos)
       setLoading(false)
     })
   }, [])

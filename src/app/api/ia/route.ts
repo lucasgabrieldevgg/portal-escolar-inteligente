@@ -48,7 +48,10 @@ export async function POST(req: NextRequest) {
   if (limiteEstourado(req)) return NextResponse.json({ erro: "Você bateu o limite diário de IA (60 mensagens/dia) — volta amanhã! 💙" }, { status: 429 });
   await garantirBanco()
   const user = await requireUser()
-  const { pergunta, historico, imagem } = await req.json()
+  const corpo = await req.json()
+  const { pergunta, historico } = corpo
+  // StudentIA envia `imagemBase64`; aceitar os dois nomes pra foto não se perder
+  const imagem = corpo.imagem || corpo.imagemBase64
 
   if (!pergunta || typeof pergunta !== 'string' || pergunta.trim().length === 0) {
     return NextResponse.json({ error: 'Pergunta obrigatória' }, { status: 400 })

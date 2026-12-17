@@ -7,6 +7,9 @@ const globalForPrisma = globalThis as unknown as {
 }
 
 function createClient() {
+  // DEMO declarada: sem DATABASE_URL, SQLite efêmero em /tmp (some a cada
+  // cold start na Vercel e o seed demo recria). Escola real exige banco
+  // persistente (Postgres/Supabase) via DATABASE_URL — não é bug, é o desenho.
   const url = process.env.DATABASE_URL || 'file:/tmp/portal.db'
   return new PrismaClient({
     datasources: { db: { url } },

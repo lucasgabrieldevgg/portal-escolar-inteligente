@@ -15,7 +15,7 @@ export type View =
   | 'home' | 'avisos' | 'tarefas' | 'ia' | 'ranking' | 'perfil' | 'badges' | 'bugs' | 'inscricao-dev' | 'avatar' | 'loja' | 'biblioteca'
   | 'prof-turmas' | 'prof-avisos' | 'prof-tarefas' | 'prof-corrigir' | 'prof-xp' | 'prof-ia'
   | 'coord-avisos' | 'coord-contas' | 'coord-badges' | 'coord-moedinhas' | 'coord-manutencao' | 'coord-bugs' | 'coord-inscricoes' | 'coord-tarefas'
-  | 'bib-resumos' | 'info-escola' | 'info-portal' | 'info-faq'
+  | 'bib-resumos' | 'info' | 'info-escola' | 'info-portal' | 'info-faq'
 
 interface AppState {
   user: User | null; loadingUser: boolean; view: View

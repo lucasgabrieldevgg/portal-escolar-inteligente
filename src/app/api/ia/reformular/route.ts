@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       ],
       { temperature: 0.4, maxTokens: 1500 }
     )
-    return NextResponse.json({ texto: resposta.trim(), modo: m })
+    return NextResponse.json({ texto: resposta.content.trim(), modo: m })
   } catch (err: any) {
     console.error('[ia/reformular] erro:', err?.message || err)
     return NextResponse.json({ error: 'Não foi possível reformular agora. Tente novamente.' }, { status: 502 })

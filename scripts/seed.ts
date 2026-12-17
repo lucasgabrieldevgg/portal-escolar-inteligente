@@ -143,10 +143,11 @@ async function main() {
   ])
 
   console.log('Criando turmas...')
-  const turmasManha = await Promise.all(
+  type Turma = Awaited<ReturnType<typeof db.turma.create>>
+  const turmasManha: Turma[] = await Promise.all(
     TURMAS_MANHA.map(t => db.turma.create({ data: { nome: t.nome, ano: t.ano, turno: 'MANHA' }}))
   )
-  const turmasTarde = await Promise.all(
+  const turmasTarde: Turma[] = await Promise.all(
     TURMAS_TARDE.map(t => db.turma.create({ data: { nome: t.nome, ano: t.ano, turno: 'TARDE' }}))
   )
   const todasTurmas = [...turmasManha, ...turmasTarde]
@@ -169,7 +170,7 @@ async function main() {
   }})
 
   console.log('Criando alunos (100+)...')
-  const alunos = []
+  const alunos: Awaited<ReturnType<typeof db.user.create>>[] = []
   for (let i = 0; i < PRIMEIROS.length; i++) {
     const primeiro = PRIMEIROS[i]
     const sobrenome = pick(SOBRENOMES, i)

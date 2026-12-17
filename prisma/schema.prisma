@@ -1,4 +1,6 @@
-// Portal Escolar Inteligente - schema v0.6 (Postgres + Supabase)
+// Portal Escolar Inteligente (Living School) - schema v0.6
+// DEMO: provider sqlite efêmero (/tmp na Vercel, seed demo a cada cold start).
+// Escola real = trocar provider p/ postgresql + DATABASE_URL persistente.
 // Roles: ALUNO | PROFESSOR | BIBLIOTECARIO | COORDENACAO | ADMIN
 
 generator client {

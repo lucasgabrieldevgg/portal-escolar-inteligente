@@ -20,7 +20,7 @@ export async function chat(messages: ChatMessage[], options: ChatOptions = {}): 
         try {
           const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
             method: 'POST',
-            headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://portal-escolar.vercel.app', 'X-Title': 'Portal Escolar Inteligente' },
+            headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://living-school.vercel.app', 'X-Title': 'Living School' },
             body: JSON.stringify({ model: modelo, messages, max_tokens: maxTokens, temperature, reasoning: { enabled: false } }),
           })
           if (!res.ok) { const t = await res.text().catch(()=>''); throw new Error(`OR ${res.status}: ${t.slice(0,100)}`) }
