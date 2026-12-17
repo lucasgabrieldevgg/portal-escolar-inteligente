@@ -21,7 +21,10 @@ function limiteEstourado(req: Request): boolean {
 export async function POST(req: NextRequest) {
   if (limiteEstourado(req)) return NextResponse.json({ erro: "Limite diário de IA atingido (40/dia) — volta amanhã! 💙" }, { status: 429 });
   await garantirBanco()
-  const user = await requireRole(['BIBLIOTECARIO', 'COORDENACAO', 'ADMIN'])
+  let user
+  try { user = await requireRole(['BIBLIOTECARIO', 'COORDENACAO', 'ADMIN']) } catch {
+    return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
+  }
   const { imagemBase64, livroTitulo, alunoNome } = await req.json()
   if (!imagemBase64 || typeof imagemBase64 !== 'string') {
     return NextResponse.json({ error: 'Imagem obrigatória' }, { status: 400 })

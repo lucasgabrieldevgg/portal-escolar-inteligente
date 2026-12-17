@@ -22,7 +22,10 @@ function limiteEstourado(req: Request): boolean {
 export async function POST(req: NextRequest) {
   if (limiteEstourado(req)) return NextResponse.json({ erro: "Limite diário de IA atingido (40/dia) — volta amanhã! 💙" }, { status: 429 });
   await garantirBanco()
-  const user = await requireUser()
+  let user
+  try { user = await requireUser() } catch {
+    return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
+  }
   const { texto, modo } = await req.json()
   if (!texto || typeof texto !== 'string' || texto.trim().length < 5) {
     return NextResponse.json({ error: 'Texto muito curto' }, { status: 400 })

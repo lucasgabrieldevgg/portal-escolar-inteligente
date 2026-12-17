@@ -3,6 +3,7 @@
 // avisos, tarefas, badges iniciais (incluindo a badge Fundador do Portal).
 
 import { db } from '../src/lib/db'
+import { hashSenha } from '../src/lib/senha'
 
 const TURMAS_MANHA = [
   { nome: '6A', ano: '6º Ano' },
@@ -45,6 +46,7 @@ function pick<T>(arr: T[], i: number): T {
 }
 
 async function main() {
+  const senhaHash = hashSenha('demo1234') // mesma senha demo do seed-demo
   console.log('Limpando banco...')
   await db.userBadge.deleteMany()
   await db.xPLog.deleteMany()
@@ -154,18 +156,23 @@ async function main() {
 
   console.log('Criando admin, coordenação e professores...')
   const admin = await db.user.create({ data: {
+    senhaHash,
     email: 'admin@escola.edu.br', name: 'Administrador do Sistema', role: 'ADMIN',
   }})
   const coord = await db.user.create({ data: {
+    senhaHash,
     email: 'coordenacao@escola.edu.br', name: 'Profa. Marta Coordenadora', role: 'COORDENACAO',
   }})
   const prof1 = await db.user.create({ data: {
+    senhaHash,
     email: 'ana@escola.edu.br', name: 'Profa. Ana Matemática', role: 'PROFESSOR',
   }})
   const prof2 = await db.user.create({ data: {
+    senhaHash,
     email: 'bruno@escola.edu.br', name: 'Prof. Bruno História', role: 'PROFESSOR',
   }})
   const prof3 = await db.user.create({ data: {
+    senhaHash,
     email: 'carla@escola.edu.br', name: 'Profa. Carla Português', role: 'PROFESSOR',
   }})
 
@@ -180,6 +187,7 @@ async function main() {
     const xpBase = Math.floor(Math.random() * 1800) + 100
     const email = `${primeiro.toLowerCase()}.${sobrenome.toLowerCase()}@aluno.escola.edu.br`
     const aluno = await db.user.create({ data: {
+      senhaHash,
       email,
       name: nome,
       role: 'ALUNO',
@@ -195,6 +203,7 @@ async function main() {
 
   // Conceder badge Fundador para o aluno desenvolvedor
   const fundador = await db.user.create({ data: {
+    senhaHash,
     email: 'luke.silva@aluno.escola.edu.br',
     name: 'Luke S. (Fundador)',
     role: 'ALUNO',
