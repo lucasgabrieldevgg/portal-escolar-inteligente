@@ -1,0 +1,9 @@
+# Living School — Escola Viva
+
+> Public demonstration MVP of a school portal (UI in Brazilian Portuguese): demo profiles for students, teachers, coordination and library, with an AI assistant, XP/coins, badges, skin shop, weekly ranking, tasks and a bug-report program. The demo uses fictional seed data; it is not a real school's system.
+
+## Links
+- [Portal / demo](https://living-school.vercel.app/)
+- [Privacy](https://living-school.vercel.app/privacy.html)
+- [Terms of use](https://living-school.vercel.app/terms.html)
+- [Source code](https://github.com/lucsdevgg/living-school)

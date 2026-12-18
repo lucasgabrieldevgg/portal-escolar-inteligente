@@ -51,6 +51,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: LANDING_SOUND_SCRIPT }} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
+          <footer style={{ textAlign: "center", padding: "1rem", fontSize: "0.85rem" }}>
+            <a href="/privacy.html">Privacidade</a> · <a href="/terms.html">Termos de uso</a>
+          </footer>
         </ThemeProvider>
         <Toaster />
         <SonnerToaster position="top-right" richColors />
